@@ -268,7 +268,7 @@ procedure _update_Fq_matrix(~p)
   else
     L := #p[2];
     F := CoefficientRing(p[1]);
-    z, o, alpha := Zero(F), One(F), PrimitiveElement(F);
+    z := Zero(F); o := One(F); alpha := PrimitiveElement(F);
     for t->pos in p[2] do
       i, j := Explode(pos);
       if IsZero(p[1][i,j]) then
