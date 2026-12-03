@@ -30,6 +30,7 @@ freeze;
 
 intrinsic IntToSet(n::RngIntElt) -> SetEnum[RngIntElt]
 { Takes an integer, returns support of binary representation as an integer set }
+  requirege n, 0;
   SET := {Integers()|};
   i := 0;
   while n ne 0 do

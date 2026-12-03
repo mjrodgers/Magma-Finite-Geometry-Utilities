@@ -47,8 +47,6 @@ requirege q, 1;
 end intrinsic;
 
 
-// REVIEW: Can we use exact divisions at the intermediate steps here,
-// as for `qBinom`?
 intrinsic qBinomPoly(n::RngIntElt, k::RngIntElt : PRing:=PolynomialRing(Integers())) -> RngUPolElt
 {
   Returns polynomial associated with q-binomial coefficient (n,k)_x
@@ -57,15 +55,11 @@ intrinsic qBinomPoly(n::RngIntElt, k::RngIntElt : PRing:=PolynomialRing(Integers
     return Zero(PRing);
   end if;
   x := PRing.1;
-  N :=1;
+  r := 1;
   for i in [0..(k-1)] do
-    N := N*(x^(n-i) -1);
+    r := (r*(x^(n-i) - 1)) div (x^(i+1) - 1)
   end for;
-  D := 1;
-  for i in [1..k] do
-    D := D*(x^(i) -1);
-  end for;
-  return (N div D);
+  return r;
 end intrinsic;
 
 
