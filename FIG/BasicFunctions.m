@@ -57,7 +57,7 @@ intrinsic qBinomPoly(n::RngIntElt, k::RngIntElt : PRing:=PolynomialRing(Integers
   x := PRing.1;
   r := 1;
   for i in [0..(k-1)] do
-    r := (r*(x^(n-i) - 1)) div (x^(i+1) - 1)
+    r := (r*(x^(n-i) - 1)) div (x^(i+1) - 1);
   end for;
   return r;
 end intrinsic;
